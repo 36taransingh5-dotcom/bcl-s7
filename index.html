@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BCL Dashboard</title>
+<title>Bromies Cricket League</title>
 <script src="secrets.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Archivo+Black&family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@ header {
 }
 h1 {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(56px, 14vw, 104px);
+  font-size: clamp(44px, 9vw, 72px);
   letter-spacing: 3px;
   line-height: .88;
   color: var(--text-light);
@@ -1466,7 +1466,7 @@ body.theme-s10 h1 {
   font-weight: 400;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  font-size: clamp(48px, 11vw, 88px);
+  font-size: clamp(40px, 8vw, 68px);
   color: #fff;
   line-height: 0.9;
 }
@@ -2193,29 +2193,30 @@ body.theme-s10 #panel-playoffs > section > .st {
 }
 
 
-/* ── SEASON 11 — blush, calm ── */
+/* ── SEASON 11 — final season, dark ice pink ── */
 body.theme-s11 {
-  --bg: #f7eef2;
-  --card: #fffafb;
-  --border: rgba(176, 112, 132, 0.22);
-  --acc: #c56b86;
-  --acc-ink: #8d445c;
-  --indigo: #c56b86;
-  --red: #c56b86;
-  --text: #4a3140;
-  --text-light: #3d2836;
-  --muted: #8d7380;
-  --green: #3f8f78;
-  --loss: #c45b74;
-  --purple: #9a6d92;
-  --yellow: #c9846a;
-  --shadow: 0 12px 32px rgba(168, 96, 118, 0.12);
-  --bg-blur: rgba(255, 246, 248, 0.92);
+  --bg: #07141c;
+  --card: #0e2230;
+  --border: rgba(238, 126, 184, 0.18);
+  --acc: #ee7eb8;
+  --acc-ink: #041820;
+  --indigo: #ee7eb8;
+  --red: #ff7a72;
+  --text: #e6f4f8;
+  --text-light: #f4fbfe;
+  --muted: #7ea8b8;
+  --green: #5ee0c8;
+  --loss: #ff7a72;
+  --purple: #ee7eb8;
+  --yellow: #ee7eb8;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --bg-blur: rgba(7, 20, 28, 0.94);
   background:
-    radial-gradient(880px 380px at 50% -8%, rgba(255, 214, 226, 0.85), transparent 62%),
-    linear-gradient(180deg, #fbf4f7 0%, #f3e4eb 100%);
+    radial-gradient(900px 480px at 82% -8%, rgba(210, 80, 150, 0.36), transparent 56%),
+    radial-gradient(720px 420px at -6% 0%, rgba(130, 40, 100, 0.32), transparent 52%),
+    linear-gradient(180deg, #07141c 0%, #0a1c28 46%, #061018 100%);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', 'DM Sans', sans-serif;
 }
 body.theme-s11 .s10-broadcast-bar {
   display: flex;
@@ -2227,119 +2228,216 @@ body.theme-s11 .s10-broadcast-bar {
   width: 100%;
   background: transparent;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 body.theme-s11 .s10-broadcast-bar span:first-child {
-  background: var(--acc);
-  color: #fffafb;
+  background: #ee7eb8;
+  color: #041820;
   padding: 8px 14px;
-  border-radius: 999px;
-  letter-spacing: 0.12em;
+  border-radius: 0;
+  letter-spacing: 0.14em;
 }
 body.theme-s11 .s10-broadcast-bar span + span {
   padding: 8px 12px;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(255, 250, 251, 0.7);
+  color: #d4eef6;
+  border: 1px solid rgba(238, 126, 184, 0.28);
+  border-radius: 0;
+  background: rgba(8, 24, 36, 0.55);
 }
 body.theme-s11 .s10-live-dot {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fffafb;
+  background: #041820;
   margin-right: 8px;
   animation: s10Pulse 1.6s ease-in-out infinite;
 }
-body.theme-s11 header { border-bottom-color: var(--border); }
-body.theme-s11 h1 { color: var(--text-light); }
-body.theme-s11 h1 span { color: var(--acc); }
-body.theme-s11 .sub { color: var(--muted); opacity: 1; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+body.theme-s11 header { border-bottom-color: rgba(238, 126, 184, 0.16); }
+body.theme-s11 h1 {
+  font-family: 'Archivo Black', sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f4fbfe;
+  font-size: clamp(42px, 8vw, 76px);
+}
+body.theme-s11 h1 span { color: #ee7eb8; }
+body.theme-s11 .sub {
+  color: #9ec8d6;
+  opacity: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+}
 body.theme-s11 .pill {
-  background: rgba(255, 250, 251, 0.82);
-  border: 1px solid var(--border);
-  color: var(--text);
+  background: rgba(10, 28, 40, 0.72);
+  border: 1px solid rgba(238, 126, 184, 0.18);
+  color: #e6f4f8;
   box-shadow: none;
 }
-body.theme-s11 .pill strong { color: var(--acc-ink); }
+body.theme-s11 .pill strong { color: #ee7eb8; }
 body.theme-s11 .admin-btn {
-  background: rgba(255, 250, 251, 0.9);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: rgba(10, 28, 40, 0.8);
+  color: #e6f4f8;
+  border: 1px solid rgba(238, 126, 184, 0.22);
   box-shadow: none;
 }
 body.theme-s11 .tabs {
-  background: rgba(255, 250, 251, 0.65);
-  border: 1px solid var(--border);
+  background: rgba(8, 22, 32, 0.72);
+  border: 1px solid rgba(238, 126, 184, 0.16);
 }
-body.theme-s11 .tab { color: var(--muted); }
-body.theme-s11 .tab:hover { background: rgba(197, 107, 134, 0.08); color: var(--text); }
-body.theme-s11 .tab.active { color: #fffafb; background: var(--acc); box-shadow: none; }
-body.theme-s11 .st { color: var(--text-light); }
+body.theme-s11 .tab { color: #7ea8b8; }
+body.theme-s11 .tab:hover { background: rgba(238, 126, 184, 0.1); color: #f4fbfe; }
+body.theme-s11 .tab.active { color: #041820; background: #ee7eb8; box-shadow: none; }
+body.theme-s11 .st {
+  font-family: 'Archivo Black', sans-serif;
+  color: #ee7eb8;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body.theme-s11 #panel-table { position: relative; }
+body.theme-s11 #panel-table::before {
+  content: "STANDINGS";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 86px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(72px, 16vw, 140px);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(238, 126, 184, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-s11 #panel-table > * { position: relative; z-index: 1; }
 body.theme-s11 .tab-filters {
-  background: rgba(255, 250, 251, 0.7);
-  border: 1px solid var(--border);
+  background: rgba(8, 22, 32, 0.72);
+  border: 1px solid rgba(238, 126, 184, 0.16);
 }
-body.theme-s11 .filter-btn { color: var(--muted); }
-body.theme-s11 .filter-btn:hover { color: var(--text); background: rgba(197, 107, 134, 0.08); }
-body.theme-s11 .filter-btn.active { background: var(--acc); color: #fffafb; box-shadow: none; }
-body.theme-s11 thead { background: #f6e6ec; }
-body.theme-s11 th { color: var(--muted); }
-body.theme-s11 td { color: var(--text); }
-body.theme-s11 td strong { color: var(--text-light); }
-body.theme-s11 tbody tr:hover,
-body.theme-s11 tbody tr:hover td { background: #f8eef2; }
+body.theme-s11 .filter-btn { color: #7ea8b8; }
+body.theme-s11 .filter-btn:hover { color: #f4fbfe; background: rgba(238, 126, 184, 0.1); }
+body.theme-s11 .filter-btn.active { background: #ee7eb8; color: #041820; box-shadow: none; }
+body.theme-s11 .tbl-wrap {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  border-radius: 0;
+}
+body.theme-s11 table { border-collapse: separate; border-spacing: 0; }
+body.theme-s11 thead, body.theme-s11 thead tr { background: transparent; }
+body.theme-s11 th {
+  background: #ee7eb8;
+  color: #2a1522;
+  border: 0;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+body.theme-s11 th:first-child { border-radius: 0; }
+body.theme-s11 th:last-child { border-radius: 0; }
+body.theme-s11 tbody tr { background: transparent; border: 0; }
+body.theme-s11 td {
+  background: #102836;
+  color: #d7eef5;
+  border: 0;
+  font-weight: 700;
+}
+body.theme-s11 td:first-child { border-radius: 0; }
+body.theme-s11 td:last-child { border-radius: 0; }
+body.theme-s11 td strong { color: #f4fbfe; letter-spacing: 0.04em; text-transform: uppercase; }
+body.theme-s11 tbody tr:hover td { background: #16384c; }
 body.theme-s11 tbody tr:hover td,
-body.theme-s11 tbody tr:hover td strong { color: var(--text) !important; }
-body.theme-s11 .tbl-wrap,
+body.theme-s11 tbody tr:hover td strong { color: #f4fbfe !important; }
+body.theme-s11 .pts-cell { color: #f4fbfe; font-weight: 800; }
+body.theme-s11 .nrr-pos { color: #5ee0c8; }
+body.theme-s11 .nrr-neg { color: #ff7a72; }
+body.theme-s11 .rank.rank-q {
+  background: rgba(238, 126, 184, 0.16);
+  color: #ee7eb8;
+  border-radius: 0;
+  padding: 2px 6px;
+  margin-right: 8px;
+}
+body.theme-s11 .rank.rank-e { color: #ff7a72; }
+body.theme-s11 .qualify-bar { background: #ee7eb8; }
+body.theme-s11 .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+body.theme-s11 .team-cell strong {
+  white-space: nowrap;
+  line-height: 1.15;
+}
+body.theme-s11 .team-cell .team-logo-slot {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  margin-right: 0;
+  font-size: 24px;
+}
+body.theme-s11 .team-cell .team-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+body.theme-s11 tr.playoff-line td {
+  background: transparent !important;
+  padding: 0 8px;
+  height: 18px;
+  border: 0;
+}
+body.theme-s11 tr.playoff-line td::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(238, 126, 184, 0.7);
+}
+body.theme-s11 tr.playoff-line td::after { content: none; }
+body.theme-s11 .form-dot { border-radius: 0; width: 20px; height: 20px; color: #f4fbfe; }
+body.theme-s11 .form-dot.win { background: #134e48; color: #b8fff0; }
+body.theme-s11 .form-dot.loss { background: #5c2434; color: #ffd0da; }
+body.theme-s11 .legend { color: #8eb8c8; }
+body.theme-s11 .s10-empty,
+body.theme-s11 .s10-points,
 body.theme-s11 .result-card,
 body.theme-s11 .ko-card,
 body.theme-s11 .round-card,
 body.theme-s11 .squad-card,
 body.theme-s11 .ms-card,
 body.theme-s11 .award-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: rgba(12, 32, 46, 0.88);
+  border: 1px solid rgba(238, 126, 184, 0.16);
   box-shadow: var(--shadow);
+  color: #e6f4f8;
 }
-body.theme-s11 .s10-empty,
-body.theme-s11 .s10-points {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-}
-body.theme-s11 .s10-points { margin-top: 22px; padding: 22px 22px 18px; }
+body.theme-s11 .s10-points { margin-top: 22px; padding: 22px 22px 18px; border-radius: 0; }
 body.theme-s11 .s10-points-kicker,
 body.theme-s11 .squad-coming-soon .s10-soon-kicker,
-body.theme-s11 .s10-empty .s10-soon-kicker {
-  color: var(--acc);
-  letter-spacing: 0.14em;
-}
+body.theme-s11 .s10-empty .s10-soon-kicker { color: #ee7eb8; letter-spacing: 0.16em; }
 body.theme-s11 .s10-points-title,
-body.theme-s11 .s10-soon-title {
-  font-family: 'Bebas Neue', sans-serif;
-  color: var(--text-light);
-  letter-spacing: 0.04em;
-}
-body.theme-s11 .s10-points-title { font-size: 28px; margin-bottom: 16px; }
+body.theme-s11 .s10-soon-title { color: #f4fbfe; font-family: 'Archivo Black', sans-serif; }
+body.theme-s11 .s10-points-title { font-size: 28px; margin-bottom: 16px; text-transform: uppercase; }
 body.theme-s11 .s10-points-base { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 body.theme-s11 .s10-points-base span {
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid rgba(238, 126, 184, 0.18);
+  border-radius: 0;
   padding: 8px 12px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
-  background: #fff;
+  color: #d4eef6;
+  background: #102836;
 }
-body.theme-s11 .s10-points-base strong { color: var(--acc-ink); }
+body.theme-s11 .s10-points-base strong { color: #ee7eb8; }
 body.theme-s11 .s10-points-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
 @media (max-width: 640px) {
   body.theme-s11 .s10-points-grid { grid-template-columns: 1fr; }
@@ -2347,58 +2445,80 @@ body.theme-s11 .s10-points-grid { display: grid; grid-template-columns: 1fr 1fr;
 body.theme-s11 .s10-points-head {
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text);
+  color: #ee7eb8;
   margin-bottom: 10px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(238, 126, 184, 0.16);
 }
 body.theme-s11 .s10-points ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-body.theme-s11 .s10-points li {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-}
-body.theme-s11 .s10-points li em {
-  font-style: normal;
-  font-weight: 800;
-  color: var(--acc-ink);
-  width: 28px;
-  flex-shrink: 0;
-}
-body.theme-s11 .s10-points li.is-neg em { color: var(--loss); }
-body.theme-s11 .bp-cell { color: var(--acc-ink); font-weight: 800; }
-body.theme-s11 .modal { background: var(--card); color: var(--text); }
-body.theme-s11 .modal-hdr { background: #f6e6ec; }
-body.theme-s11 input, body.theme-s11 select {
-  background: #fff;
-  color: var(--text);
-}
+body.theme-s11 .s10-points li { font-size: 13px; font-weight: 600; color: #d7eef5; display: flex; gap: 10px; align-items: baseline; }
+body.theme-s11 .s10-points li em { font-style: normal; font-weight: 800; color: #ee7eb8; width: 28px; flex-shrink: 0; }
+body.theme-s11 .s10-points li.is-neg em { color: #ff7a72; }
+body.theme-s11 .bp-cell { color: #ee7eb8; font-weight: 800; }
+body.theme-s11 .modal { background: #0c2030; color: #e6f4f8; }
+body.theme-s11 .modal-hdr { background: #102836; }
+body.theme-s11 input, body.theme-s11 select { background: #0a1a26; color: #e6f4f8; }
 body.theme-s11 .hundo-po-title,
 body.theme-s11 .hundo-po-label,
 body.theme-s11 .hundo-po-who,
 body.theme-s11 .hundo-po-score,
-body.theme-s11 .hundo-po-path span { color: var(--text); }
-body.theme-s11 .hundo-po-card { background: var(--card); border-radius: 18px; border: 1px solid var(--border); }
-body.theme-s11 .hundo-po-card.is-click:hover { background: #f8eef2; }
-body.theme-s11 .hundo-po-score.mute { color: #c4aeb6; }
+body.theme-s11 .hundo-po-path span { color: #f4fbfe; }
+body.theme-s11 .hundo-po-card { background: #102836; border-radius: 0; border: 1px solid rgba(238, 126, 184, 0.16); }
+body.theme-s11 .hundo-po-card.is-final { border-color: #ee7eb8; }
+body.theme-s11 .hundo-po-card.is-click:hover { background: #16384c; }
+body.theme-s11 .hundo-po-score.mute { color: #6d90a0; }
 body.theme-s11 .hundo-po-team.is-win .hundo-po-score,
-body.theme-s11 .hundo-po-foot { color: var(--green); }
-body.theme-s11 .hundo-po-champ { background: var(--acc); color: #fffafb; border-radius: 18px; }
-body.theme-s11 .hundo-po-champ.is-tbd { background: transparent; color: var(--text); border-radius: 18px; }
-body.theme-s11 .bcl-buddy-panel { background: rgba(255, 246, 248, 0.96); }
-body.theme-s11 .bcl-buddy-header { background: #f6e6ec; color: var(--text); }
-body.theme-s11 .bb-msg.user { background: #f3d5e0; color: var(--text); }
-body.theme-s11 .bb-msg.ai { background: #fff; color: var(--text); }
-body.theme-s11 .bcl-buddy-input { background: #fff; color: var(--text); border-color: var(--border); }
-body.theme-s11 .match-row:hover { background: #f8eef2; }
-body.theme-s11 .squad-list li:hover { background: #f8eef2; }
-body.theme-s11 footer { color: var(--muted); }
+body.theme-s11 .hundo-po-foot { color: #5ee0c8; }
+body.theme-s11 .hundo-po-champ { background: #ee7eb8; color: #2a1522; border-radius: 0; }
+body.theme-s11 .hundo-po-champ.is-tbd { background: transparent; color: #f4fbfe; border-radius: 0; border-color: rgba(238, 126, 184, 0.28); }
+body.theme-s11 .bcl-buddy-panel { background: rgba(8, 22, 32, 0.97); }
+body.theme-s11 .bcl-buddy-header { background: #ee7eb8; color: #2a1522; }
+body.theme-s11 .bb-msg.user { background: #16384c; color: #f4fbfe; }
+body.theme-s11 .bb-msg.ai { background: #102836; color: #e6f4f8; }
+body.theme-s11 .bcl-buddy-input { background: #0a1a26; color: #e6f4f8; border-color: rgba(238, 126, 184, 0.22); }
+body.theme-s11 .match-row:hover { background: #16384c; }
+body.theme-s11 .squad-list li:hover { background: #16384c; }
+body.theme-s11 .squad-team, body.theme-s11 .round-title { color: #f4fbfe; }
 
+body.theme-s11 .pill,
+body.theme-s11 .admin-btn,
+body.theme-s11 .tabs,
+body.theme-s11 .tab,
+body.theme-s11 .tab-filters,
+body.theme-s11 .filter-btn,
+body.theme-s11 .s10-broadcast-bar span,
+body.theme-s11 .result-card,
+body.theme-s11 .ko-card,
+body.theme-s11 .round-card,
+body.theme-s11 .squad-card,
+body.theme-s11 .ms-card,
+body.theme-s11 .award-card,
+body.theme-s11 .s10-empty,
+body.theme-s11 .s10-points,
+body.theme-s11 .s10-points-base span,
+body.theme-s11 .modal,
+body.theme-s11 input,
+body.theme-s11 select,
+body.theme-s11 .hundo-po-card,
+body.theme-s11 .hundo-po-champ,
+body.theme-s11 .bcl-buddy-panel,
+body.theme-s11 .bb-msg,
+body.theme-s11 .bb-msg.user,
+body.theme-s11 .bb-msg.ai,
+body.theme-s11 .team-logo-img,
+body.theme-s11 .team-logo-slot,
+body.theme-s11 .qualify-bar,
+body.theme-s11 .form-dot,
+body.theme-s11 .rank.rank-q,
+body.theme-s11 th,
+body.theme-s11 th:first-child,
+body.theme-s11 th:last-child,
+body.theme-s11 td,
+body.theme-s11 td:first-child,
+body.theme-s11 td:last-child { border-radius: 0; }
+body.theme-s11 footer { color: var(--muted); }
 
 </style>
 </head>
@@ -2406,9 +2526,9 @@ body.theme-s11 footer { color: var(--muted); }
 <div class="wrap">
 
 <header>
-  <div class="s10-only s10-broadcast-bar"><span><i class="s10-live-dot"></i>Season 11</span><span>Bromies Cricket League</span><span>7 Teams</span></div>
-  <h1>BCL <span>Dashboard</span></h1>
-  <p class="sub" id="hdrSubtext">Seven teams. Season 11.</p>
+  <div class="s10-only s10-broadcast-bar"><span><i class="s10-live-dot"></i>Season 11</span><span>Final season</span><span>7 Teams</span></div>
+  <h1>Bromies<br><span>Cricket League</span></h1>
+  <p class="sub" id="hdrSubtext">The last season of the year.</p>
   <div class="pills">
     <div class="pill"><strong>Multi-Season</strong> Database</div>
     <div class="pill"><strong id="hdrTeamCount">8</strong> Teams Total</div>
@@ -27045,10 +27165,10 @@ function updateThemeColor() {
 
   if (season === 'season11') {
     document.body.classList.add('theme-s11');
-    document.documentElement.style.setProperty('--acc', '#c56b86');
-    document.documentElement.style.setProperty('--shadow', '0 12px 32px rgba(168, 96, 118, 0.12)');
-    if (hdrSub) hdrSub.textContent = 'Seven teams. Season 11.';
-    if (bar) bar.innerHTML = '<span><i class="s10-live-dot"></i>Season 11</span><span>Bromies Cricket League</span><span>7 Teams</span>';
+    document.documentElement.style.setProperty('--acc', '#ee7eb8');
+    document.documentElement.style.setProperty('--shadow', '0 16px 40px rgba(0, 0, 0, 0.35)');
+    if (hdrSub) hdrSub.textContent = 'The last season of the year.';
+    if (bar) bar.innerHTML = '<span><i class="s10-live-dot"></i>Season 11</span><span>Final season</span><span>7 Teams</span>';
   } else if (season === 'season10') {
     document.body.classList.add('theme-s10');
     document.documentElement.style.setProperty('--acc', '#FFD400');
@@ -27493,7 +27613,7 @@ function renderTable(){
           ${formHtml}
         </div>
       </td>
-    </tr>`;
+    </tr>${localFilters.table === 'season11' && i === 3 && sorted.length > 4 ? '<tr class="playoff-line"><td colspan="9"></td></tr>' : ''}`;
   }).join('');
 }
 
