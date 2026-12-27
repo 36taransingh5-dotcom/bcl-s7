@@ -3359,12 +3359,105 @@ const SQUADS_S10 = {
     {n:13,p:'Allan Donald',r:'BOWL'}
   ]
 };
-const SQUADS_S11 = {};
+const SQUADS_S11 = {
+  AA: [
+    {n:1,p:'Don Bradman',r:'BAT'},
+    {n:2,p:'Mitchell Marsh',r:'BAT'},
+    {n:3,p:'Ricky Ponting',r:'BAT'},
+    {n:4,p:'AB de Villiers',r:'BAT'},
+    {n:5,p:'Allan Border',r:'BAT'},
+    {n:6,p:'Aarav Roy',r:'ALL'},
+    {n:7,p:'Ellyse Perry',r:'BAT'},
+    {n:8,p:'Garfield Sobers',r:'ALL'},
+    {n:9,p:'Hayley Matthews',r:'ALL'},
+    {n:10,p:'Jasprit Bumrah',r:'BOWL'},
+    {n:11,p:'Anil Kumble',r:'BOWL'},
+    {n:12,p:'Mohd Shami',r:'BOWL'}
+  ],
+  GB: [
+    {n:1,p:'David Warner',r:'BAT'},
+    {n:2,p:'Matthew Hayden',r:'BAT'},
+    {n:3,p:'Virat Kohli',r:'BAT'},
+    {n:4,p:'Ishan Kishan',r:'WK'},
+    {n:5,p:'Don Bradman',r:'BAT'},
+    {n:6,p:'Will Jacks',r:'ALL'},
+    {n:7,p:'Grant Bauer',r:'BAT'},
+    {n:8,p:'Shashank Singh',r:'BAT'},
+    {n:9,p:'Ian Botham',r:'ALL'},
+    {n:10,p:'Glenn Maxwell',r:'BAT'},
+    {n:11,p:'Jofra Archer',r:'ALL'},
+    {n:12,p:'Noor Ahmad',r:'BOWL'},
+    {n:13,p:'Tim Southee',r:'BOWL'},
+    {n:14,p:'James Anderson',r:'BOWL'},
+    {n:15,p:'Matt Henry',r:'BOWL'},
+    {n:16,p:'Trent Boult',r:'BOWL'}
+  ],
+  HH: [
+    {n:1,p:'Smriti Mandhana',r:'BAT'},
+    {n:2,p:'Shubman Gill',r:'BAT'},
+    {n:3,p:'Sai Sudharsan',r:'BAT'},
+    {n:4,p:'Ryan Rickelton',r:'WK'},
+    {n:5,p:'Hardik Pandya',r:'ALL'},
+    {n:6,p:'Krunal Pandya',r:'ALL'},
+    {n:7,p:'Heinrich Klaasen',r:'BAT'},
+    {n:8,p:'Shadab Khan',r:'ALL'},
+    {n:9,p:'Alana King',r:'BOWL'},
+    {n:10,p:'Harry Kraft',r:'BAT'},
+    {n:11,p:'Megan Schutt',r:'BOWL'},
+    {n:12,p:'Josh Hazlewood',r:'BOWL'}
+  ],
+  SM: [
+    {n:1,p:'Virender Sehwag',r:'BAT'},
+    {n:2,p:'Yashasvi Jaiswal',r:'BAT'},
+    {n:3,p:'Virat Kohli',r:'BAT'},
+    {n:4,p:'Jos Buttler',r:'WK'},
+    {n:5,p:'Shreyas Iyer',r:'BAT'},
+    {n:6,p:'Hayley Matthews',r:'ALL'},
+    {n:7,p:'Jason Holder',r:'ALL'},
+    {n:8,p:'Shane Miller',r:'BAT'},
+    {n:9,p:'Andre Russell',r:'ALL'},
+    {n:10,p:'Mitchell Starc',r:'BOWL'},
+    {n:11,p:'Adam Zampa',r:'BOWL'},
+    {n:12,p:'Jason Behrendorff',r:'BOWL'}
+  ],
+  TT: [
+    {n:1,p:'Rohit Sharma',r:'BAT'},
+    {n:2,p:'Sachin Tendulkar',r:'BAT'},
+    {n:3,p:'Shubman Gill',r:'BAT'},
+    {n:4,p:'Trevor Singh',r:'ALL'},
+    {n:5,p:'Don Bradman',r:'BAT'},
+    {n:6,p:'Vaibhav Suryavanshi',r:'BAT'},
+    {n:7,p:'Tim Seifert',r:'WK'},
+    {n:8,p:'Deepti Sharma',r:'ALL'},
+    {n:9,p:'Ravindra Jadeja',r:'ALL'},
+    {n:10,p:'Mitchell Starc',r:'BOWL'},
+    {n:11,p:'Mitchell Johnson',r:'BOWL'},
+    {n:12,p:'Shane Warne',r:'BOWL'}
+  ],
+  VV: [
+    {n:1,p:'Rohit Sharma',r:'BAT'},
+    {n:2,p:'Sachin Tendulkar',r:'BAT'},
+    {n:3,p:'Virat Kohli',r:'BAT'},
+    {n:4,p:'K Sangakkara',r:'BAT'},
+    {n:5,p:'Vaibhav Suryavanshi',r:'BAT'},
+    {n:6,p:'Vivaan Armstrong',r:'ALL'},
+    {n:7,p:'KL Rahul',r:'BAT'},
+    {n:8,p:'Sophie Devine',r:'BAT'},
+    {n:9,p:'Amelia Kerr',r:'ALL'},
+    {n:10,p:'Kagiso Rabada',r:'BOWL'},
+    {n:11,p:'Dale Steyn',r:'BOWL'},
+    {n:12,p:'Allan Donald',r:'BOWL'}
+  ]
+};
 let SQUADS = SQUADS_S11;
+// S11 squads from players who have appeared in the 30 league matches.
 // S10 squads from players who have appeared in the 42 league matches that stand.
 // Anagh Savants withdrew; M30 and M39 vs TT were voided.
 // Same display name on two clubs = different players:
-// Don Bradman (AA) ≠ Don Bradman (GB); Joe Root (VV) ≠ Joe Root (AS); Tom Latham (TT) ≠ Tom Latham (AS).
+// Don Bradman (AA) ≠ Don Bradman (GB) ≠ Don Bradman (TT); Virat Kohli (SM) ≠ Virat Kohli (GB) ≠ Virat Kohli (VV);
+// Hayley Matthews (SM) ≠ Hayley Matthews (AA); Rohit Sharma (TT) ≠ Rohit Sharma (VV);
+// Shubman Gill (TT) ≠ Shubman Gill (HH); Mitchell Starc (SM) ≠ Mitchell Starc (TT);
+// Vaibhav Suryavanshi (TT) ≠ Vaibhav Suryavanshi (VV); Joe Root (VV) ≠ Joe Root (AS); Tom Latham (TT) ≠ Tom Latham (AS).
 
 const SCHEDULE_S8 = [
   {r:1,l:1,b:[],m:[{n:1,t1:"AA",t2:"VV"},{n:2,t1:"AS",t2:"UU"},{n:3,t1:"GB",t2:"TT"},{n:4,t1:"HH",t2:"SM"}]},
@@ -13467,7 +13560,7 @@ const SEED = {
   ]
 };
 
-const STORE_KEY_MULTI = "bcl_multi_v175"; // Cache bust 90 - Season 11 matches 29-30
+const STORE_KEY_MULTI = "bcl_multi_v176"; // Cache bust 91 - Season 11 squads
 
 let MULTI_DB = JSON.parse(localStorage.getItem(STORE_KEY_MULTI));
 if (!MULTI_DB) {
