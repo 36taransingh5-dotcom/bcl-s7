@@ -29193,6 +29193,28 @@ function renderStories() {
   `;
 }
 
+// Announced awards. The caps and MVP are computed from season stats.
+const SEASON_AWARDS = {
+  season11: {
+    emerging: { name: "Hayley Matthews", team: "AA" },
+    teamXI: [
+      { name: "Mitchell Marsh", team: "AA", pos: "Opener", top: "15%", left: "30%" },
+      { name: "Sachin Tendulkar", team: "TT", pos: "Opener", top: "15%", left: "70%" },
+      { name: "Allan Border", team: "AA", pos: "No. 3", top: "23%", left: "50%" },
+      { name: "Shreyas Iyer", team: "SM", pos: "No. 4 (C)", top: "36%", left: "50%" },
+      { name: "AB de Villiers", team: "AA", pos: "No. 5 / WK", top: "49%", left: "50%" },
+      { name: "Trevor Singh", team: "TT", pos: "No. 6", top: "60%", left: "28%" },
+      { name: "Aarav Roy", team: "AA", pos: "No. 7", top: "60%", left: "72%" },
+      // Picked for both clubs. They are separate players, so their stats stay split.
+      { name: "Hayley Matthews", team: "AA", alsoTeam: "SM", pos: "No. 8", top: "69%", left: "50%" },
+      { name: "Mitchell Starc", team: "SM", pos: "No. 9", top: "76%", left: "26%" },
+      { name: "Jasprit Bumrah", team: "AA", pos: "No. 10 (VC)", top: "85%", left: "50%" },
+      { name: "Anil Kumble", team: "AA", pos: "No. 11", top: "76%", left: "74%" },
+      { name: "Shane Warne", team: "TT", pos: "Impact Player", top: "7%", left: "50%" }
+    ]
+  }
+};
+
 function renderAwards() {
   const seasonStr = (localFilters.awards || 'season9').replace('season', '');
   let lDB = getLocalDB("awards");
@@ -29245,12 +29267,19 @@ function renderAwards() {
   const purpleCap = topBowlers[0] || { name: "TBD", team: "AA", wkts: 0, avg: 0, econ: 0 };
 
   // Emerging Player
+  const announced = SEASON_AWARDS[localFilters.awards];
   let emerging;
-  if (localFilters.awards === 'season7') {
+  let emergingStats;
+  if (announced) {
+    emerging = announced.emerging;
+    const w = lDB.bowling.find(p => p.name === emerging.name && p.team === emerging.team) || { wkts: "-", avg: "-", econ: "-" };
+    emergingStats = [[w.wkts, 'Wickets'], [w.avg, 'Avg'], [w.econ, 'Econ']];
+  } else if (localFilters.awards === 'season7') {
     emerging = lDB.batting.find(p => p.name === 'Vaibhav Suryavanshi') || { name: "Vaibhav Suryavanshi", team: "TT", runs: 0, avg: 0, sr: 0 };
   } else {
     emerging = { name: "To Be Decided", team: "TBD", runs: "-", avg: "-", sr: "-" };
   }
+  if (!emergingStats) emergingStats = [[emerging.runs, 'Runs'], [emerging.avg, 'Avg'], [emerging.sr, 'S/R']];
 
   accoladesContainer.innerHTML = `
     <div class="awards-grid">
@@ -29327,18 +29356,10 @@ function renderAwards() {
         <div class="award-player">${emerging.name}</div>
         <div class="award-team t-${emerging.team}">${byId(emerging.team)?.name || emerging.team}</div>
         <div class="award-stats">
-          <div class="award-stat-item">
-            <div class="award-stat-val">${emerging.runs}</div>
-            <div class="award-stat-lbl">Runs</div>
-          </div>
-          <div class="award-stat-item">
-            <div class="award-stat-val">${emerging.avg}</div>
-            <div class="award-stat-lbl">Avg</div>
-          </div>
-          <div class="award-stat-item">
-            <div class="award-stat-val">${emerging.sr}</div>
-            <div class="award-stat-lbl">S/R</div>
-          </div>
+          ${emergingStats.map(([val, lbl]) => `<div class="award-stat-item">
+            <div class="award-stat-val">${val}</div>
+            <div class="award-stat-lbl">${lbl}</div>
+          </div>`).join('')}
         </div>
       </div>
     </div>
@@ -29497,7 +29518,7 @@ function renderAwards() {
   `;
 
   // 3. Render Team of the Tournament
-      const teamXI = [
+  const teamXI = announced ? announced.teamXI : [
     { name: "David Warner", team: "AA", pos: "Opener (VC)", top: "15%", left: "30%" },
     { name: "Ishan Kishan", team: "GB", pos: "Opener / WK (C)", top: "15%", left: "70%" },
     { name: "Vivaan Anandabd", team: "VV", pos: "No. 3", top: "27%", left: "50%" },
@@ -29512,18 +29533,24 @@ function renderAwards() {
     { name: "Liam Dawson", team: "SM", pos: "Impact Player", top: "7%", left: "50%" }
   ];
 
+  // Announced XIs match on club too, because one name can be two players.
+  const xiStats = (list, name, team) => list.find(x => x.name === name && (!announced || x.team === team));
+  const xiTeams = p => p.alsoTeam ? [p.team, p.alsoTeam] : [p.team];
+
   const fieldPlayersHtml = teamXI.map(p => {
-    // get player stats
-    const batStats = lDB.batting.find(x => x.name === p.name);
-    const bowlStats = lDB.bowling.find(x => x.name === p.name);
-    
-    let tooltipHtml = `<div class="tooltip-title">${p.name} (${p.team})</div>`;
-    if (batStats && batStats.runs > 10) {
-      tooltipHtml += `<div class="tooltip-stat">Runs: <strong>${batStats.runs}</strong> | Avg: <strong>${batStats.avg}</strong> | SR: <strong>${batStats.sr}</strong></div>`;
-    }
-    if (bowlStats && bowlStats.wkts > 0) {
-      tooltipHtml += `<div class="tooltip-stat">Wkts: <strong>${bowlStats.wkts}</strong> | Avg: <strong>${bowlStats.avg}</strong> | Econ: <strong>${bowlStats.econ}</strong></div>`;
-    }
+    const teams = xiTeams(p);
+    let tooltipHtml = `<div class="tooltip-title">${p.name} (${teams.join(' / ')})</div>`;
+    teams.forEach(team => {
+      const batStats = xiStats(lDB.batting, p.name, team);
+      const bowlStats = xiStats(lDB.bowling, p.name, team);
+      const prefix = teams.length > 1 ? `${team} · ` : '';
+      if (batStats && batStats.runs > 10) {
+        tooltipHtml += `<div class="tooltip-stat">${prefix}Runs: <strong>${batStats.runs}</strong> | Avg: <strong>${batStats.avg}</strong> | SR: <strong>${batStats.sr}</strong></div>`;
+      }
+      if (bowlStats && bowlStats.wkts > 0) {
+        tooltipHtml += `<div class="tooltip-stat">${prefix}Wkts: <strong>${bowlStats.wkts}</strong> | Avg: <strong>${bowlStats.avg}</strong> | Econ: <strong>${bowlStats.econ}</strong></div>`;
+      }
+    });
     
     const initials = p.name.split(' ').map(n=>n[0]).join('');
     
@@ -29541,23 +29568,21 @@ function renderAwards() {
 
   // Table list of the XI
   const teamXITableRows = teamXI.map((p, idx) => {
-    const batStats = lDB.batting.find(x => x.name === p.name);
-    const bowlStats = lDB.bowling.find(x => x.name === p.name);
-    
-    let statsStr = "";
-    if (batStats && batStats.runs > 0) {
-      statsStr += `${batStats.runs} Runs (avg ${batStats.avg}, SR ${batStats.sr})`;
-    }
-    if (bowlStats && bowlStats.wkts > 0) {
-      if (statsStr) statsStr += " & ";
-      statsStr += `${bowlStats.wkts} Wickets (avg ${bowlStats.avg}, econ ${bowlStats.econ})`;
-    }
+    const teams = xiTeams(p);
+    const statsStr = teams.map(team => {
+      const batStats = xiStats(lDB.batting, p.name, team);
+      const bowlStats = xiStats(lDB.bowling, p.name, team);
+      const parts = [];
+      if (batStats && batStats.runs > 0) parts.push(`${batStats.runs} Runs (avg ${batStats.avg}, SR ${batStats.sr})`);
+      if (bowlStats && bowlStats.wkts > 0) parts.push(`${bowlStats.wkts} Wickets (avg ${bowlStats.avg}, econ ${bowlStats.econ})`);
+      return (teams.length > 1 ? `${team}: ` : '') + parts.join(' & ');
+    }).join('<br>');
     
     return `
       <tr>
         <td style="font-weight:700; color:var(--muted); width:40px;">${idx+1}</td>
         <td style="font-weight:600;">${p.name}</td>
-        <td style="color:var(--acc); font-weight:700;">${p.team}</td>
+        <td style="color:var(--acc); font-weight:700;">${teams.join(' / ')}</td>
         <td style="font-weight:600; color:var(--muted);">${p.pos}</td>
         <td>${statsStr}</td>
       </tr>
@@ -29989,7 +30014,7 @@ function bbBuildAiContext(userText) {
       S8: 'Season 8 teams: all eight including SM and UU. S8 table-topper AA 18pts (NRR). S8 Final M60 AA beat GB.',
       S9: 'Season 9 teams: seven — UU sat out. S9 league table: 1st GB 18pts 9-3, 2nd VV 14pts, 3rd AA 12pts. GB were table-toppers. S9 Final M60 AA beat VV — Aces are champions, not GB.',
       S10: 'Season 10 has seven teams — Anagh Savants withdrew. Their two fixtures (M30 and M39 vs TT) were voided. Fixtures were drawn at random. Match scores live in seasons.season10.results. League table after 42 games: TT 41 pts, AA 37, VV 27, GB 24, HH 20, SM 15, UU -1. Playoffs: TT, AA, VV, GB. Qualifier 1 (M57, Sharjah): TT beat AA by 4 wickets, MOM Garfield Sobers (TT) — 22* (11) & 2/22. Eliminator (M58, Arun Jaitley): VV beat GB by 5 wickets, MOM Vivaan Armstrong (VV) — 58* (23) & 3/26. Qualifier 2 (M59, Chepauk): AA beat VV by 73 runs, MOM Varun Chakravarthy (AA) — 3/18. Final (M60, Trent Bridge): TT beat AA by 5 wickets, MOM Trevor Singh (TT) — 72 (32) & 1/40. Taran Tranquils are Season 10 champions. Do not invent Season 11 or any S10 Savants matches.',
-      S11: 'Season 11 is the current season. Six teams: AA, GB, HH, SM, TT, VV. Urvaksh Uttamnagris withdrew. Anagh Savants are not in it. Match 1: SM beat HH by 116 runs at Sher-e-Bangla, MOM Jason Holder. Match 2: SM beat VV by 27 runs at Chidambaram, MOM Hayley Matthews. Match 3: AA beat HH by 20 runs at Gabba, MOM Jasprit Bumrah. Match 4: TT beat GB by 49 runs at Chinnaswamy, MOM Sachin Tendulkar. Match 5: HH beat VV by 5 wickets at Dubai, MOM Josh Hazlewood. Match 6: TT beat HH by 24 runs at Eden Gardens, MOM Ravindra Jadeja. Match 7: HH beat AA by 22 runs at Bay Oval, MOM Hardik Pandya. Match 8: TT beat GB by 7 wickets at Wanderers, MOM Rohit Sharma. Match 9: AA beat VV by 6 wickets at Bellerive, MOM Allan Border. Match 10: AA beat TT by 4 runs at Sharjah, MOM Mohd Shami. Match 11: VV beat SM by 32 runs at Arun Jaitley, MOM Vaibhav Suryavanshi. Match 12: VV beat TT by 42 runs at Chinnaswamy, MOM Vivaan Armstrong. Match 13: AA beat SM by 6 wickets at Harare, MOM Anil Kumble. Match 14: TT beat AA by 26 runs at Sophia Gardens, MOM Shubman Gill. Match 15: VV beat TT by 78 runs at Eden Gardens, MOM Vaibhav Suryavanshi. Match 16: VV beat GB by 7 wickets at Eden Gardens, MOM Rohit Sharma. Match 17: AA beat GB by 51 runs at Galle, MOM Aarav Roy. Match 18: AA beat VV by 2 wickets at Bellerive, MOM Hayley Matthews. Match 19: TT beat SM by 10 runs on DLS at Wankhede, SM 270/7 and TT 109/2 in 8 overs. MOM was not given. Match 20: TT beat SM by 9 runs at Sharjah, MOM Trevor Singh. Match 21: HH beat TT by 8 wickets at Headingley, MOM Smriti Mandhana. Match 22: HH beat VV by 9 runs at Rawalpindi, MOM Hardik Pandya. Match 23: VV beat GB by 8 wickets at Al Amerat, MOM Virat Kohli. Match 24: SM beat HH by 1 wicket at Kensington Oval, MOM Shreyas Iyer. Match 25: GB beat SM by 28 runs at The Oval, MOM Will Jacks. Match 26: AA beat SM on DLS at Pallekele, SM 199/9 in 17 overs and AA 192/4 in 15 overs, MOM Allan Border. Match 27: AA beat GB by 1 run at Arun Jaitley, AA 178/6 in 13.5 overs and GB 177/9 in 19 overs, MOM Garfield Sobers. Match 28: SM beat GB by 133 runs at Sharjah, SM 314/6 and GB 181/10 in 15.4 overs, MOM Mitchell Starc. Match 29: GB beat HH by 3 wickets at Providence, HH 146/9 and GB 149/7 in 16.2 overs. MOM was not given. Match 30: GB beat HH by 4 wickets at Rajiv Gandhi, HH 185/9 and GB 186/6 in 14.2 overs. MOM was not given. Playoffs: Qualifier 1 (M31, Al Amerat): AA beat TT by 6 wickets, TT 142/10 and AA 144/4, MOM Jasprit Bumrah (AA) 4/21. Eliminator (M32, Sheikh Zayed): SM beat VV by forfeit, VV 76/10 and SM 75/6, MOM Jason Holder (SM) 3/9. Qualifier 2 (M33, Beausejour): TT beat SM by 54 runs, TT 244/7 and SM 190/10, MOM Deepti Sharma (TT) 5/33. Final (M34, Gabba): AA beat TT by 34 runs, AA 248/5 and TT 214/7, MOM Allan Border (AA) 78 (34). Aarnav Aces are Season 11 champions. Do not invent other results.',
+      S11: 'Season 11 is the current season. Six teams: AA, GB, HH, SM, TT, VV. Urvaksh Uttamnagris withdrew. Anagh Savants are not in it. Match 1: SM beat HH by 116 runs at Sher-e-Bangla, MOM Jason Holder. Match 2: SM beat VV by 27 runs at Chidambaram, MOM Hayley Matthews. Match 3: AA beat HH by 20 runs at Gabba, MOM Jasprit Bumrah. Match 4: TT beat GB by 49 runs at Chinnaswamy, MOM Sachin Tendulkar. Match 5: HH beat VV by 5 wickets at Dubai, MOM Josh Hazlewood. Match 6: TT beat HH by 24 runs at Eden Gardens, MOM Ravindra Jadeja. Match 7: HH beat AA by 22 runs at Bay Oval, MOM Hardik Pandya. Match 8: TT beat GB by 7 wickets at Wanderers, MOM Rohit Sharma. Match 9: AA beat VV by 6 wickets at Bellerive, MOM Allan Border. Match 10: AA beat TT by 4 runs at Sharjah, MOM Mohd Shami. Match 11: VV beat SM by 32 runs at Arun Jaitley, MOM Vaibhav Suryavanshi. Match 12: VV beat TT by 42 runs at Chinnaswamy, MOM Vivaan Armstrong. Match 13: AA beat SM by 6 wickets at Harare, MOM Anil Kumble. Match 14: TT beat AA by 26 runs at Sophia Gardens, MOM Shubman Gill. Match 15: VV beat TT by 78 runs at Eden Gardens, MOM Vaibhav Suryavanshi. Match 16: VV beat GB by 7 wickets at Eden Gardens, MOM Rohit Sharma. Match 17: AA beat GB by 51 runs at Galle, MOM Aarav Roy. Match 18: AA beat VV by 2 wickets at Bellerive, MOM Hayley Matthews. Match 19: TT beat SM by 10 runs on DLS at Wankhede, SM 270/7 and TT 109/2 in 8 overs. MOM was not given. Match 20: TT beat SM by 9 runs at Sharjah, MOM Trevor Singh. Match 21: HH beat TT by 8 wickets at Headingley, MOM Smriti Mandhana. Match 22: HH beat VV by 9 runs at Rawalpindi, MOM Hardik Pandya. Match 23: VV beat GB by 8 wickets at Al Amerat, MOM Virat Kohli. Match 24: SM beat HH by 1 wicket at Kensington Oval, MOM Shreyas Iyer. Match 25: GB beat SM by 28 runs at The Oval, MOM Will Jacks. Match 26: AA beat SM on DLS at Pallekele, SM 199/9 in 17 overs and AA 192/4 in 15 overs, MOM Allan Border. Match 27: AA beat GB by 1 run at Arun Jaitley, AA 178/6 in 13.5 overs and GB 177/9 in 19 overs, MOM Garfield Sobers. Match 28: SM beat GB by 133 runs at Sharjah, SM 314/6 and GB 181/10 in 15.4 overs, MOM Mitchell Starc. Match 29: GB beat HH by 3 wickets at Providence, HH 146/9 and GB 149/7 in 16.2 overs. MOM was not given. Match 30: GB beat HH by 4 wickets at Rajiv Gandhi, HH 185/9 and GB 186/6 in 14.2 overs. MOM was not given. Playoffs: Qualifier 1 (M31, Al Amerat): AA beat TT by 6 wickets, TT 142/10 and AA 144/4, MOM Jasprit Bumrah (AA) 4/21. Eliminator (M32, Sheikh Zayed): SM beat VV by forfeit, VV 76/10 and SM 75/6, MOM Jason Holder (SM) 3/9. Qualifier 2 (M33, Beausejour): TT beat SM by 54 runs, TT 244/7 and SM 190/10, MOM Deepti Sharma (TT) 5/33. Final (M34, Gabba): AA beat TT by 34 runs, AA 248/5 and TT 214/7, MOM Allan Border (AA) 78 (34). Aarnav Aces are Season 11 champions. Awards: Orange Cap Shreyas Iyer (SM) 532 runs. Purple Cap Hayley Matthews (AA) 25 wickets. MVP Trevor Singh (TT) 217 runs and 21 wickets. Emerging Player Hayley Matthews (AA). Team of the Tournament in order: Mitchell Marsh (AA), Sachin Tendulkar (TT), Allan Border (AA), Shreyas Iyer (SM, captain), AB de Villiers (AA, keeper), Trevor Singh (TT), Aarav Roy (AA), Hayley Matthews (AA and SM), Mitchell Starc (SM), Jasprit Bumrah (AA, vice-captain), Anil Kumble (AA). Impact Player Shane Warne (TT). Do not invent other results.',
       champions: 'S7 Final M46 AA beat VV; S8 Final M60 AA beat GB; S9 Final M60 AA beat VV; S10 Final M60 TT beat AA; S11 Final M34 AA beat TT. Aarnav Aces are champions of 7, 8, 9 and 11. Taran Tranquils are Season 10 champions.',
       UU: 'Urvaksh Uttamnagris played Season 8, sat out Season 9, returned in Season 10, and withdrew from Season 11. They played no Season 11 matches.',
       AS: 'Anagh Savants played Seasons 7–9 and withdrew from Season 10. Do not invent S10 Savants results, squads, or table rows.',
