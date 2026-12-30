@@ -29224,6 +29224,10 @@ function renderAwards() {
   const worstTeamContainer = document.getElementById('awardsWorstTeamContainer');
   if (!accoladesContainer || !top5Container || !teamOfTournamentContainer || !worstTeamContainer) return;
 
+  const announced = SEASON_AWARDS[localFilters.awards];
+  // The Flop XI below is a fixed older team, so hide it for seasons with their own awards.
+  worstTeamContainer.closest('section').style.display = announced ? 'none' : '';
+
   if (!lDB.batting.length && !lDB.bowling.length) {
     const empty = `<div class="s10-empty"><div class="s10-soon-kicker">Season ${seasonStr}</div><div class="s10-soon-title">Awards Coming Soon</div></div>`;
     accoladesContainer.innerHTML = empty;
@@ -29267,7 +29271,6 @@ function renderAwards() {
   const purpleCap = topBowlers[0] || { name: "TBD", team: "AA", wkts: 0, avg: 0, econ: 0 };
 
   // Emerging Player
-  const announced = SEASON_AWARDS[localFilters.awards];
   let emerging;
   let emergingStats;
   if (announced) {
